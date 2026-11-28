@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "revision":  7,
+    "revision":  8,
     "updated":  "2026-11-28",
     "about":  "Treasure hunt data shown by Chest Counter (report, odds, collection). Edit it on main and raise \u0027revision\u0027: every counter picks it up at its next start. Schema in src/ChestCounter/TreasureCatalog.cs.",
     "sources":  {
@@ -278,23 +278,26 @@
                                          "name":  "Solid Gold Captain X",
                                          "prizeIds":  [
                                                           "DelilahPrize:dpid_item29"
-                                                      ]
+                                                      ],
+                                         "image":  "https://cdn.fortnite.bot/s43treasure/w5-outfit.webp"
                                      },
                                      {
                                          "id":  "w5-pickaxe",
                                          "kind":  "pickaxe",
-                                         "name":  "Roasted Meat (reported)",
+                                         "name":  "Solid Gold Roasted Meat (reported)",
                                          "prizeIds":  [
                                                           "DelilahPrize:dpid_item30"
-                                                      ]
+                                                      ],
+                                         "image":  "https://cdn.fortnite.bot/s43treasure/w5-backbling.webp"
                                      },
                                      {
                                          "id":  "w5-jam",
                                          "kind":  "jam",
-                                         "name":  "I Follow Rivers (reported)",
+                                         "name":  "I Follow Rivers (The Magician Remix) (reported)",
                                          "prizeIds":  [
                                                           "DelilahPrize:dpid_item31"
-                                                      ]
+                                                      ],
+                                         "image":  "https://cdn.fortnite.bot/s43treasure/w5-jamtrack.webp"
                                      },
                                      {
                                          "id":  "w5-loading",
@@ -302,15 +305,17 @@
                                          "name":  "Jones and the Straw Hats (reported)",
                                          "prizeIds":  [
                                                           "DelilahPrize:dpid_item32"
-                                                      ]
+                                                      ],
+                                         "image":  "https://cdn.fortnite.bot/s43treasure/w5-loading.webp"
                                      },
                                      {
                                          "id":  "w5-car",
                                          "kind":  "car",
-                                         "name":  "Gold Mercedes-AMG G 63 Sleek Decal (reported)",
+                                         "name":  "Gold Mercedes-AMG G 63 Decal II (reported)",
                                          "prizeIds":  [
                                                           "DelilahPrize:dpid_item33"
-                                                      ]
+                                                      ],
+                                         "image":  "https://cdn.fortnite.bot/s43treasure/w5-car.webp"
                                      }
                                  ]
                   }
