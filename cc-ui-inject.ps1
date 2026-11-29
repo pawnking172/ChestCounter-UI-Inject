@@ -328,6 +328,13 @@ while ($true) {
                 $h = $h -replace $stripThour, ''
                 $h = $h -replace $stripOpenedSpan, ''
                 $h = $h -replace $stripReplaySpan, ''
+
+# Prizes you confirmed by hand must leave "Your chances" too, exactly like the ones the replays recognize.
+if (-not $h.Contains('id="cc-manualhide"')) {
+    $hideRules = ''
+    foreach ($mid in $manual.Keys) { if ($mid) { $hideRules += "[data-items=`"$mid`"]{display:none!important}" } }
+    if ($hideRules) { $h = $h.Replace('</head>', "<style id=`"cc-manualhide`">$hideRules</style></head>") }
+}
                 $numPattern = '(<div class="k">Chests in total</div><div class="v num">)[\d,]+(</div>)'
                 if ($h -match $numPattern) {
                     # report.html can lag behind a live update. Refresh it from data.json only
