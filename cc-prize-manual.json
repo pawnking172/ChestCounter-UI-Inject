@@ -1,4 +1,5 @@
 [
   { "id": "w3-car", "by": "squad", "note": "teammate gave it to you" },
-  { "id": "w5-car", "by": "you", "note": "user confirmed 2026-11-28" }
+  { "id": "w5-car", "by": "you", "note": "user confirmed 2026-11-28" },
+  { "id": "w5-loading", "by": "you", "note": "user confirmed 2026-11-29" }
 ]
