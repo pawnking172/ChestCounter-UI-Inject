@@ -213,10 +213,18 @@ while ($true) {
         $showHour = if ($liveHour) { $liveHour } else { $nextHour }
         $boostByKind = @{}
         $boostBits = New-Object System.Collections.Generic.List[string]
+        # Golden Week is a whole week of boosts: show its odds in every prize row, not only in the banner.
+        $goldenStart = [datetimeoffset]::Parse('2026-11-28T14:00:00Z').UtcDateTime
+        $goldenEnd = [datetimeoffset]::Parse('2026-12-05T14:00:00Z').UtcDateTime
+        $goldenLive = $nowUtc -ge $goldenStart -and $nowUtc -lt $goldenEnd
+        $goldenBoosts = @{ outfit = 2; car = 10; 'pirate-shop' = 1.5 }
         foreach ($k in @('car', 'outfit', 'pirate-shop')) {
             $b = 0.0
             if ($showHour -and $showHour.boosts.PSObject.Properties.Name -contains $k) {
                 $b = [double]$showHour.boosts.PSObject.Properties[$k].Value
+            }
+            if ($goldenLive -and $goldenBoosts.ContainsKey($k)) {
+                $b = [math]::Max($b, [double]$goldenBoosts[$k])
             }
             if ($b -gt 0 -and $oddsByKind.ContainsKey($k)) {
                 $boostByKind[$k] = $b
@@ -449,9 +457,9 @@ $($friendRows.ToString())
             $newSection = @"
 <section class="card" $prizeMarker style="padding:16px 18px;margin-top:18px">
 <h2>All treasure prizes &mdash; every week</h2>
-<p class="muted">The whole season, not just this week. Got <b>$owned</b> of <b>$total</b>. Treasure Hour column = better odds during the next (or live) window.</p>
+<p class="muted">The whole season, not just this week. Got <b>$owned</b> of <b>$total</b>. Event odds = Golden Week boosts (or the live / next Treasure Hour).</p>
 <table class="ctable" style="width:100%;table-layout:auto">
-<thead><tr><th style="width:72px">Week</th><th>Prize</th><th style="width:126px">Type</th><th style="width:92px">Each chest</th><th style="width:160px">Treasure Hour</th><th style="width:176px">Status</th></tr></thead>
+<thead><tr><th style="width:72px">Week</th><th>Prize</th><th style="width:126px">Type</th><th style="width:92px">Each chest</th><th style="width:160px">Event odds</th><th style="width:176px">Status</th></tr></thead>
 <tbody>
 $($rows.ToString())
 </tbody></table>
