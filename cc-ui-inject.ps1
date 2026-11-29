@@ -454,7 +454,7 @@ $($friendRows.ToString())
                     if ($boostByKind.ContainsKey([string]$p.kind) -and $oddsMap.ContainsKey([string]$p.kind)) {
                         $b = [double]$boostByKind[[string]$p.kind]
                         $boostOdds = [math]::Round([double]$oddsMap[[string]$p.kind] / $b)
-                        $boostCell = "<span style=`"color:#b4410f;font-weight:700`">&times;$([string]::Format([Globalization.CultureInfo]::InvariantCulture,'{0:0.#}',$b)) &rarr; 1 in $([string]::Format([Globalization.CultureInfo]::InvariantCulture,'{0:N0}',$boostOdds))</span>"
+                        $boostCell = "<span class=`"boostv`">1 in $([string]::Format([Globalization.CultureInfo]::InvariantCulture,'{0:N0}',$boostOdds))</span>"
                     }
                     $nameCell = if ($thumb) { "<div class=`"tflex`">$thumb<div><b>$(Html $p.name)</b></div></div>" } else { "<b>$(Html $p.name)</b>" }
                     [void]$rows.AppendLine("<tr><td$labelTitle>$label</td><td>$nameCell</td><td>$kindName</td><td>$oddsTxt</td><td>$boostCell</td><td>$status</td></tr>")
