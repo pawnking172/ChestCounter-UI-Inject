@@ -1,7 +1,7 @@
 {
     "schema":  1,
-    "revision":  8,
-    "updated":  "2026-11-28",
+    "revision":  9,
+    "updated":  "2026-12-02",
     "about":  "Treasure hunt data shown by Chest Counter (report, odds, collection). Edit it on main and raise \u0027revision\u0027: every counter picks it up at its next start. Schema in src/ChestCounter/TreasureCatalog.cs.",
     "sources":  {
                     "odds":  "https://x.com/FortniteStatus/status/2119202610322227327",
@@ -385,7 +385,7 @@
                               "start":  "2026-11-28T19:00:00Z",
                               "end":  "2026-11-28T21:00:00Z",
                               "boosts":  {
-                                             "outfit":  15,
+                                             "outfit":  7.5,
                                              "pirate-shop":  1.5,
                                              "car":  10
                                          },
@@ -395,8 +395,18 @@
                               "start":  "2026-11-29T02:00:00Z",
                               "end":  "2026-11-29T04:00:00Z",
                               "boosts":  {
-                                             "outfit":  15,
+                                             "outfit":  7.5,
                                              "pirate-shop":  1.5,
+                                             "car":  10
+                                         },
+                              "confirmed":  true
+                          },
+                          {
+                              "start":  "2026-12-05T16:20:00Z",
+                              "end":  "2026-12-05T18:20:00Z",
+                              "boosts":  {
+                                             "outfit":  5,
+                                             "pirate-shop":  10,
                                              "car":  10
                                          },
                               "confirmed":  true
@@ -429,9 +439,9 @@
                                        "es":  "Todos los cosméticos de la tienda, gratis durante dos semanas: la razón por la que todos abren cofres."
                                    },
                        "token":  {
-                                     "fr":  "Chance de base : 1 sur 137 500 coffres par jeton (Epic). Meilleurs lieux : Arlong Park, Lantern Landing, Loguetown, Plunder Port, Fortune\u0027s Fort, Busy Bay, Rubber Resort. Une partie rapide permet d\u0027ouvrir ~50 coffres. Seules les Heures du trésor améliorent ces chances.",
-                                     "en":  "Base odds: 1 in 137,500 chests per token (Epic). Best spots: Arlong Park, Lantern Landing, Loguetown, Plunder Port, Fortune\u0027s Fort, Busy Bay, Rubber Resort. A fast game can open ~50 chests. Only Treasure Hours improve these odds.",
-                                     "es":  "Probabilidad base: 1 entre 137.500 cofres por token (Epic). Mejores zonas: Arlong Park, Lantern Landing, Loguetown, Plunder Port, Fortune\u0027s Fort, Busy Bay, Rubber Resort. Una partida rápida permite abrir ~50 cofres. Solo las Horas del Tesoro mejoran estas probabilidades."
+                                     "fr":  "Chance de base : 1 sur 137 500 coffres par jeton (Epic). Meilleurs lieux : Arlong Park, Lantern Landing, Loguetown, Plunder Port, Fortune\u0027s Fort, Busy Bay, Rubber Resort. Une partie rapide permet d\u0027ouvrir ~50 coffres. Seules les Heures du trésor améliorent ces chances : jusqu\u0027à 1 sur 13 750 (x10) aux dernières heures du 5 décembre.",
+                                     "en":  "Base odds: 1 in 137,500 chests per token (Epic). Best spots: Arlong Park, Lantern Landing, Loguetown, Plunder Port, Fortune\u0027s Fort, Busy Bay, Rubber Resort. A fast game can open ~50 chests. Only Treasure Hours improve these odds: up to 1 in 13,750 (x10) in the final hours on December 5.",
+                                     "es":  "Probabilidad base: 1 entre 137.500 cofres por token (Epic). Mejores zonas: Arlong Park, Lantern Landing, Loguetown, Plunder Port, Fortune\u0027s Fort, Busy Bay, Rubber Resort. Una partida rápida permite abrir ~50 cofres. Solo las Horas del Tesoro mejoran estas probabilidades: hasta 1 entre 13.750 (x10) en las últimas horas del 5 de diciembre."
                                  },
                        "link":  "https://polygon.com/fortnite-chapter-7-mini-season-pirate-shop-access-token-free-how-to-get"
                    },
@@ -450,14 +460,14 @@
                                     "es":  "Dos ventanas de dos horas por semana (sábado 19:00-21:00 UTC y domingo 02:00-04:00 UTC), según el calendario semanal."
                                 },
                        "benefit":  {
-                                       "fr":  "Les trésors sont boostés : jeton pirate x1,5, tenues dorées x15 (7,5x + x2 Golden Week), véhicules et décalques x10.",
-                                       "en":  "Treasure drops are boosted: Pirate token x1.5, Gold Outfits x15 (7.5x plus Golden Week 2x), Vehicles and Decals x10.",
-                                       "es":  "Los tesoros mejoran: token pirata x1,5, trajes dorados x15 (7,5x + x2 Semana Dorada), vehículos y calcomanías x10."
+                                       "fr":  "Les trésors sont boostés : jeton pirate x1,5, tenues dorées x15 (7,5x + x2 Golden Week), véhicules et décalques x10. Dernières Heures du trésor le 5 décembre (16:20-18:20 UTC) : les trois à x10.",
+                                       "en":  "Treasure drops are boosted: Pirate token x1.5, Gold Outfits x15 (7.5x plus Golden Week 2x), Vehicles and Decals x10. Final Treasure Hours on December 5 (16:20-18:20 UTC): all three at x10.",
+                                       "es":  "Los tesoros mejoran: token pirata x1,5, trajes dorados x15 (7,5x + x2 Semana Dorada), vehículos y calcomanías x10. Últimas Horas del Tesoro el 5 de diciembre (16:20-18:20 UTC): los tres a x10."
                                    },
                        "token":  {
-                                     "fr":  "Seul événement qui augmente les chances du jeton : 1/137 500 à 1/91 667 avec x1,5. Gardez vos coffres pour ces fenêtres.",
-                                     "en":  "The only event that raises token odds: 1/137,500 to 1/91,667 at x1.5. Save your chest farming for these windows.",
-                                     "es":  "Único evento que sube las probabilidades del token: 1/137.500 a 1/91.667 con x1,5. Guarda tus cofres para estas ventanas."
+                                     "fr":  "Seul événement qui augmente les chances du jeton : x1,5 (1/137 500 à 1/91 667), et x10 le 5 décembre (1/13 750). Gardez vos coffres pour ces fenêtres.",
+                                     "en":  "The only event that raises token odds: x1.5 (1/137,500 to 1/91,667), and x10 on December 5 (1/13,750). Save your chest farming for these windows.",
+                                     "es":  "Único evento que sube las probabilidades del token: x1,5 (1/137.500 a 1/91.667), y x10 el 5 de diciembre (1/13.750). Guarda tus cofres para estas ventanas."
                                  },
                        "link":  "https://polygon.com/fortnite-pirate-shop-access-token-treasure-odds-revealed"
                    },
