@@ -213,20 +213,22 @@ while ($true) {
         $showHour = if ($liveHour) { $liveHour } else { $nextHour }
         $boostByKind = @{}
         $boostBits = New-Object System.Collections.Generic.List[string]
-        # Golden Week is a whole week of boosts: show its odds in every prize row, not only in the banner.
+        # Golden Week is a whole week of boosts for the gold outfit only; the token and a specific
+        # vehicle only move during a Treasure Hour (x1.5 token; x10 in the final hours of Dec 5).
         $goldenStart = [datetimeoffset]::Parse('2026-11-28T14:00:00Z').UtcDateTime
-        $goldenEnd = [datetimeoffset]::Parse('2026-12-05T14:00:00Z').UtcDateTime
+        $goldenEnd = [datetimeoffset]::Parse('2026-12-05T19:00:00Z').UtcDateTime
         $goldenLive = $nowUtc -ge $goldenStart -and $nowUtc -lt $goldenEnd
-        $goldenBoosts = @{ outfit = 2; car = 10; 'pirate-shop' = 1.5 }
+        $goldenBoosts = @{ outfit = 2 }
         foreach ($k in @('car', 'outfit', 'pirate-shop')) {
-            $b = 0.0
+            $b = 1.0
             if ($showHour -and $showHour.boosts.PSObject.Properties.Name -contains $k) {
                 $b = [double]$showHour.boosts.PSObject.Properties[$k].Value
             }
             if ($goldenLive -and $goldenBoosts.ContainsKey($k)) {
-                $b = [math]::Max($b, [double]$goldenBoosts[$k])
+                # Epic counts them together: x5 Treasure Hour with the x2 Golden Week = x10.
+                $b = $b * [double]$goldenBoosts[$k]
             }
-            if ($b -gt 0 -and $oddsByKind.ContainsKey($k)) {
+            if ($b -gt 1 -and $oddsByKind.ContainsKey($k)) {
                 $boostByKind[$k] = $b
                 $newOdds = [math]::Round($oddsByKind[$k] / $b)
                 $label = if ($k -eq 'car') { 'Vehicle' } elseif ($k -eq 'outfit') { 'Gold outfit' } else { 'Pirate token' }
