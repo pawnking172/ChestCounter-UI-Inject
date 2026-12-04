@@ -1,6 +1,6 @@
 {
     "schema":  1,
-    "revision":  9,
+    "revision":  10,
     "updated":  "2026-12-02",
     "about":  "Treasure hunt data shown by Chest Counter (report, odds, collection). Edit it on main and raise \u0027revision\u0027: every counter picks it up at its next start. Schema in src/ChestCounter/TreasureCatalog.cs.",
     "sources":  {
@@ -405,7 +405,7 @@
                               "start":  "2026-12-05T16:20:00Z",
                               "end":  "2026-12-05T18:20:00Z",
                               "boosts":  {
-                                             "outfit":  5,
+                                             "outfit":  10,
                                              "pirate-shop":  10,
                                              "car":  10
                                          },
