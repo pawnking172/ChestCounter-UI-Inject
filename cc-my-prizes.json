@@ -1,0 +1,164 @@
+﻿[
+    {
+        "id":  "w1-outfit",
+        "name":  "Solid Gold A$AP Rocky",
+        "kind":  "Gold Outfit",
+        "got":  false
+    },
+    {
+        "id":  "w1-pickaxe",
+        "name":  "Solid Gold A$AP Rocky\u0027s Gauntlets",
+        "kind":  "Pickaxe / Back Bling",
+        "got":  false
+    },
+    {
+        "id":  "w1-car",
+        "name":  "Gold Mercedes-AMG G 63 Decal",
+        "kind":  "Vehicle \u0026 Decal",
+        "got":  false
+    },
+    {
+        "id":  "w1-jam",
+        "name":  "No Trespassing",
+        "kind":  "Jam Track",
+        "got":  true
+    },
+    {
+        "id":  "w1-loading",
+        "name":  "Plunder in Paradise",
+        "kind":  "Loading Screen",
+        "got":  true
+    },
+    {
+        "id":  "w2-outfit",
+        "name":  "Solid Gold Lil Uzi Vert",
+        "kind":  "Gold Outfit",
+        "got":  false
+    },
+    {
+        "id":  "w2-backbling",
+        "name":  "Diamond and Gold",
+        "kind":  "Pickaxe / Back Bling",
+        "got":  false
+    },
+    {
+        "id":  "w2-car",
+        "name":  "Gold Cadillac CT5-V Decal",
+        "kind":  "Vehicle \u0026 Decal",
+        "got":  false
+    },
+    {
+        "id":  "w2-jam",
+        "name":  "London",
+        "kind":  "Jam Track",
+        "got":  false
+    },
+    {
+        "id":  "w2-loading",
+        "name":  "So Kawaii",
+        "kind":  "Loading Screen",
+        "got":  true
+    },
+    {
+        "id":  "w3-outfit",
+        "name":  "Solid Gold Miku",
+        "kind":  "Gold Outfit",
+        "got":  false
+    },
+    {
+        "id":  "w3-backbling",
+        "name":  "Miku\u0027s Takarabako",
+        "kind":  "Pickaxe / Back Bling",
+        "got":  true
+    },
+    {
+        "id":  "w3-car",
+        "name":  "Gold Chevrolet Corvette ZR1 Decal",
+        "kind":  "Vehicle \u0026 Decal",
+        "got":  true,
+        "by":  "you",
+        "note":  "confirmed"
+    },
+    {
+        "id":  "w3-jam",
+        "name":  "PPPP",
+        "kind":  "Jam Track",
+        "got":  true
+    },
+    {
+        "id":  "w3-loading",
+        "name":  "May Fortune Find You",
+        "kind":  "Loading Screen",
+        "got":  true
+    },
+    {
+        "id":  "w4-outfit",
+        "name":  "Solid Gold Kasane Teto",
+        "kind":  "Gold Outfit",
+        "got":  false
+    },
+    {
+        "id":  "w4-pickaxe",
+        "name":  "Solid Gold High Tide and Wavecutter",
+        "kind":  "Pickaxe / Back Bling",
+        "got":  true
+    },
+    {
+        "id":  "w4-jam",
+        "name":  "Wellerman",
+        "kind":  "Jam Track",
+        "got":  true
+    },
+    {
+        "id":  "w4-loading",
+        "name":  "Oscar\u0027s Wraps",
+        "kind":  "Loading Screen",
+        "got":  true
+    },
+    {
+        "id":  "w4-car",
+        "name":  "Gold Lamborghini Urus SE Decal",
+        "kind":  "Vehicle \u0026 Decal",
+        "got":  true
+    },
+    {
+        "id":  "w5-outfit",
+        "name":  "Solid Gold Captain X",
+        "kind":  "Gold Outfit",
+        "got":  false
+    },
+    {
+        "id":  "w5-pickaxe",
+        "name":  "Solid Gold Roasted Meat (reported)",
+        "kind":  "Pickaxe / Back Bling",
+        "got":  true
+    },
+    {
+        "id":  "w5-jam",
+        "name":  "I Follow Rivers (The Magician Remix) (reported)",
+        "kind":  "Jam Track",
+        "got":  true
+    },
+    {
+        "id":  "w5-loading",
+        "name":  "Jones and the Straw Hats (reported)",
+        "kind":  "Loading Screen",
+        "got":  true,
+        "by":  "you",
+        "note":  "confirmed"
+    },
+    {
+        "id":  "w5-car",
+        "name":  "Gold Mercedes-AMG G 63 Decal II (reported)",
+        "kind":  "Vehicle \u0026 Decal",
+        "got":  true,
+        "by":  "you",
+        "note":  "confirmed"
+    },
+    {
+        "id":  "pirate-shop",
+        "name":  "Pirate Shop Access",
+        "kind":  "Pirate Shop Access",
+        "got":  false
+    }
+]
