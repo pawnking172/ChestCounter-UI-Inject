@@ -57,24 +57,42 @@ function Html([string]$s) {
 }
 function UtcTime([string]$s) { [datetimeoffset]::Parse($s).UtcDateTime }
 
-# prize id (content.json "id", e.g. w3-car) that the replay data misses.
-# Entries are either a plain id (you got it) or { id, by: "squad"|"you", note }.
-$manual = @{}
-if (Test-Path $manualFile) {
-    try {
-        $parsed = Read-Text $manualFile | ConvertFrom-Json -ErrorAction Stop
-        foreach ($e in @($parsed)) {
-            if ($null -eq $e) { continue }
-            if ($e -is [string]) {
-                $manual[[string]$e] = @{ By = 'you'; Note = 'you confirmed' }
-            } elseif ($e.id) {
-                $by = if ($e.by) { [string]$e.by } else { 'you' }
-                $note = if ($e.note) { [string]$e.note } else { if ($by -eq 'squad') { 'teammate got it' } else { 'you confirmed' } }
-                $manual[[string]$e.id] = @{ By = $by; Note = $note }
+# Simple checklist file the user can edit manually: set "got": true for owned items.
+$myPrizesFile = Join-Path $PSScriptRoot 'cc-my-prizes.json'
+function Load-Manual([string]$manualPath, [string]$minePath) {
+    $m = @{}
+    if (Test-Path $manualPath) {
+        try {
+            $parsed = Read-Text $manualPath | ConvertFrom-Json -ErrorAction Stop
+            foreach ($e in @($parsed)) {
+                if ($null -eq $e) { continue }
+                if ($e -is [string]) {
+                    $m[[string]$e] = @{ By = 'you'; Note = 'you confirmed' }
+                } elseif ($e.id) {
+                    $by = if ($e.by) { [string]$e.by } else { 'you' }
+                    $note = if ($e.note) { [string]$e.note } else { if ($by -eq 'squad') { 'teammate got it' } else { 'you confirmed' } }
+                    $m[[string]$e.id] = @{ By = $by; Note = $note }
+                }
             }
-        }
-    } catch { $manual = @{} }
+        } catch { $m = @{} }
+    }
+    if (Test-Path $minePath) {
+        try {
+            $mine = Read-Text $minePath | ConvertFrom-Json -ErrorAction Stop
+            foreach ($e in @($mine)) {
+                if ($null -eq $e -or -not $e.id) { continue }
+                $id = [string]$e.id
+                if ($e.got -eq $true -and -not $m.ContainsKey($id)) {
+                    $by = if ($e.by) { [string]$e.by } else { 'you' }
+                    $note = if ($e.note) { [string]$e.note } else { 'you confirmed (my list)' }
+                    $m[$id] = @{ By = $by; Note = $note }
+                }
+            }
+        } catch { }
+    }
+    return $m
 }
+$manual = Load-Manual $manualFile $myPrizesFile
 
 # Chest counts the player confirmed from Fortnite (treasure / rare / sprite).
 $counts = @{ treasure = 0; rare = 0; sprite = 0 }
@@ -118,7 +136,7 @@ while ($true) {
         try { [void][Native.Mem]::EmptyWorkingSet((Get-Process -Id $PID).Handle) } catch { }
     }
     try {
-        $stamp = @($dataFile, $cfgFile, $contentFile, $reportPath, $overlayPath) | ForEach-Object {
+        $stamp = @($dataFile, $cfgFile, $contentFile, $reportPath, $overlayPath, $manualFile, $myPrizesFile) | ForEach-Object {
             $f = Get-Item $_ -ErrorAction SilentlyContinue
             if ($f) { "$($f.LastWriteTimeUtc.Ticks)-$($f.Length)" } else { 'none' }
         }
@@ -467,6 +485,7 @@ $($friendRows.ToString())
 <section class="card" $prizeMarker style="padding:16px 18px;margin-top:18px">
 <h2>All treasure prizes &mdash; every week</h2>
 <p class="muted">The whole season, not just this week. Got <b>$owned</b> of <b>$total</b>. Event odds = Golden Week boosts (or the live / next Treasure Hour).</p>
+<p class="muted">Your own prize list: <b>$(Html $myPrizesFile)</b> &mdash; open it in Notepad, change <code>"got": false</code> to <code>true</code> for each prize you have, save, and this page updates on its own.</p>
 <table class="ctable" style="width:100%;table-layout:auto">
 <thead><tr><th style="width:72px">Week</th><th>Prize</th><th style="width:126px">Type</th><th style="width:92px">Each chest</th><th style="width:160px">Event odds</th><th style="width:176px">Status</th></tr></thead>
 <tbody>
