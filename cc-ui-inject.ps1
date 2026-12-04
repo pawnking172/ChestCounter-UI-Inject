@@ -225,7 +225,7 @@ while ($true) {
                 $b = [double]$showHour.boosts.PSObject.Properties[$k].Value
             }
             if ($goldenLive -and $goldenBoosts.ContainsKey($k)) {
-                # Epic counts them together: x5 Treasure Hour with the x2 Golden Week = x10.
+                # Epic counts them together: the final x10 Treasure Hour with the x2 Golden Week = x20.
                 $b = $b * [double]$goldenBoosts[$k]
             }
             if ($b -gt 1 -and $oddsByKind.ContainsKey($k)) {
